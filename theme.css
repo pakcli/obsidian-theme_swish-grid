@@ -1,0 +1,555 @@
+/* ==========================================================================
+   THEME: Swiss Grid (Obsidian Theme Specification)
+   Aesthetic: Swiss-Grid Lab Notebook / Architectural Hairline UI
+   Supports Obsidian Light & Dark modes + Native Accent Color Picker (OKLCH)
+   ========================================================================== */
+
+:root {
+  --font-sans-fallback: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --font-mono-fallback: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  /* Sharp Swiss-Grid Radii & Zero Drop-Shadows */
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-l: 6px;
+  --radius-xl: 8px;
+  --tab-radius: 2px;
+  --tab-radius-active: 2px;
+  --button-radius: 2px;
+  --input-radius: 2px;
+  --callout-radius: 2px;
+  --checkbox-radius: 2px;
+  --toggle-radius: 2px;
+  --toggle-thumb-radius: 2px;
+  --tag-radius: 2px;
+
+  --shadow-s: none;
+  --shadow-l: none;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+
+  /* Typography */
+  --font-interface-theme: var(--font-sans-fallback);
+  --font-text-theme: var(--font-sans-fallback);
+  --font-monospace-theme: var(--font-mono-fallback);
+  --line-height-normal: 1.6;
+  --line-height-tight: 1.3;
+
+  /* Dynamic OKLCH Accent Engine (driven by Obsidian Settings -> Appearance -> Accent) */
+  --base-accent: oklch(from var(--interactive-accent) l c h);
+  --accent-1: oklch(from var(--base-accent) l c h);
+  --accent-2: oklch(from var(--base-accent) l c calc(h + 24));
+  --accent-subtle: oklch(from var(--base-accent) l c h / 12%);
+  --accent-border: oklch(from var(--base-accent) l c h / 45%);
+
+  /* Semantic Status Dots */
+  --color-green: #22c55e;
+  --color-red: #ef4444;
+  --color-yellow: #eab308;
+  --color-blue: #3b82f6;
+  --color-purple: #a855f7;
+  --color-cyan: #06b6d4;
+  --color-orange: #f59e0b;
+
+  /* Borders & Hairlines */
+  --border-width: 1px;
+  --tab-outline-width: 1px;
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+
+  /* Headings */
+  --h1-size: 1.85em;
+  --h2-size: 1.42em;
+  --h3-size: 1.18em;
+  --h4-size: 1.04em;
+  --h5-size: 0.95em;
+  --h6-size: 0.88em;
+  --h1-weight: 700;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --inline-title-size: 2.05em;
+  --inline-title-weight: 700;
+  --inline-title-margin-bottom: 0.65em;
+}
+
+/* ==========================================================================
+   LIGHT MODE (DAY) — Architectural Paper & Crisp Ink
+   ========================================================================== */
+.theme-light {
+  color-scheme: light;
+  --accent-h: 220;
+  --accent-s: 70%;
+  --accent-l: 48%;
+
+  --background-primary: #ffffff;
+  --background-primary-alt: #f6f7f8;
+  --background-secondary: #f3f4f6;
+  --background-secondary-alt: #eceef1;
+
+  --text-normal: #111317;
+  --text-muted: #5a606d;
+  --text-faint: #8b92a1;
+  --text-on-accent: #ffffff;
+  --text-accent: var(--interactive-accent);
+  --text-accent-hover: oklch(from var(--interactive-accent) calc(l - 0.08) c h);
+
+  --background-modifier-border: #e1e3e8;
+  --background-modifier-border-hover: #c5c9d2;
+  --background-modifier-border-focus: var(--interactive-accent);
+  --background-modifier-hover: rgba(17, 19, 23, 0.045);
+  --background-modifier-active-hover: rgba(17, 19, 23, 0.08);
+  --background-modifier-form-field: #ffffff;
+
+  --divider-color: #e1e3e8;
+  --divider-color-hover: var(--interactive-accent);
+
+  --interactive-normal: #ffffff;
+  --interactive-hover: #f3f4f6;
+
+  --tab-background: #f3f4f6;
+  --tab-background-active: #ffffff;
+  --tab-text-color: #5a606d;
+  --tab-text-color-active: #111317;
+  --tab-outline-color: #e1e3e8;
+
+  --code-background: #f6f7f8;
+  --code-normal: #111317;
+  --blockquote-border-color: var(--interactive-accent);
+  --table-header-background: #f3f4f6;
+  --table-row-alt-background: #fafafa;
+}
+
+/* ==========================================================================
+   DARK MODE (NIGHT) — Deep Slate Specimen Stage
+   ========================================================================== */
+.theme-dark {
+  color-scheme: dark;
+  --accent-h: 44;
+  --accent-s: 60%;
+  --accent-l: 58%;
+
+  --background-primary: #0c0e12;
+  --background-primary-alt: #12151b;
+  --background-secondary: #101318;
+  --background-secondary-alt: #171b22;
+
+  --text-normal: #edf0f5;
+  --text-muted: #939aa8;
+  --text-faint: #5e6675;
+  --text-on-accent: #0c0e12;
+  --text-accent: var(--interactive-accent);
+  --text-accent-hover: oklch(from var(--interactive-accent) calc(l + 0.08) c h);
+
+  --background-modifier-border: #232833;
+  --background-modifier-border-hover: #363e4f;
+  --background-modifier-border-focus: var(--interactive-accent);
+  --background-modifier-hover: rgba(255, 255, 255, 0.05);
+  --background-modifier-active-hover: rgba(255, 255, 255, 0.09);
+  --background-modifier-form-field: #12151b;
+
+  --divider-color: #232833;
+  --divider-color-hover: var(--interactive-accent);
+
+  --interactive-normal: #13161c;
+  --interactive-hover: #1b2029;
+
+  --tab-background: #101318;
+  --tab-background-active: #0c0e12;
+  --tab-text-color: #939aa8;
+  --tab-text-color-active: #edf0f5;
+  --tab-outline-color: #232833;
+
+  --code-background: #12151b;
+  --code-normal: #edf0f5;
+  --blockquote-border-color: var(--interactive-accent);
+  --table-header-background: #12151b;
+  --table-row-alt-background: rgba(255, 255, 255, 0.015);
+}
+
+/* ==========================================================================
+   WORKSPACE TABS — Specimen Switcher Bar (Top Accent Indicator)
+   ========================================================================== */
+.workspace-tab-header-container {
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.workspace-tab-header {
+  border-radius: 0 !important;
+  border-right: 1px solid var(--background-modifier-border);
+  border-top: 2px solid transparent;
+  margin: 0 !important;
+  padding: 4px 10px;
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  display: none !important;
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--background-primary) !important;
+  color: var(--text-normal) !important;
+  border-top: 2px solid var(--interactive-accent) !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+.workspace-tab-header-inner-title {
+  font-family: var(--font-monospace);
+}
+
+/* ==========================================================================
+   RIBBON, SIDEBARS & FILE EXPLORER — Hairline Lab Index
+   ========================================================================== */
+.workspace-ribbon.mod-left {
+  background-color: var(--background-secondary);
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.nav-folder-title,
+.nav-file-title {
+  border-radius: var(--radius-s);
+  font-size: 12.5px;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.nav-folder-title {
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.nav-file-title.is-active,
+.nav-file-title.is-selected {
+  background-color: var(--accent-subtle) !important;
+  color: var(--text-normal) !important;
+  border-left: 2px solid var(--interactive-accent);
+  font-weight: 600;
+}
+
+/* Folder Hierarchy: Level 1 = 2px Thick Box | Level 2 = 1px (1/2) Box | Level 3+ = 1-Line Separator Only */
+.nav-files-container > div > .nav-folder {
+  border: 2px solid var(--background-modifier-border-hover);
+  border-radius: var(--radius-s);
+  background-color: var(--background-primary);
+  margin: 6px 0;
+  padding: 3px 4px;
+  transition: border-color 0.12s ease;
+}
+
+.nav-files-container > div > .nav-folder:not(.is-collapsed) > .nav-folder-title {
+  border-bottom: 1px solid var(--background-modifier-border);
+  margin-bottom: 2px;
+  border-radius: 0;
+}
+
+.nav-files-container > div > .nav-folder > .nav-folder-children > .nav-folder {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background-color: var(--background-secondary);
+  margin: 4px 0;
+  padding: 2px 3px;
+  transition: border-color 0.12s ease;
+}
+
+.nav-files-container > div > .nav-folder:hover,
+.nav-files-container > div > .nav-folder > .nav-folder-children > .nav-folder:hover {
+  border-color: var(--interactive-accent);
+}
+
+/* Level 3+ Folders: 1-line separator only (no box border, no double line) */
+.nav-files-container > div > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder {
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background-color: transparent;
+  margin: 2px 0 0 0;
+  padding: 2px 0 0 0;
+}
+
+.nav-files-container > div > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children .nav-folder:first-of-type {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Clean indentation inside boxed Levels 1–2 */
+.nav-files-container > div > .nav-folder > .nav-folder-children,
+.nav-files-container > div > .nav-folder > .nav-folder-children > .nav-folder > .nav-folder-children {
+  padding-inline-start: 6px;
+  margin-inline-start: 0;
+  border-inline-start: none;
+}
+
+/* ==========================================================================
+   VIEW HEADER & BREADCRUMBS
+   ========================================================================== */
+.view-header {
+  background-color: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.view-header-title-container {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   EDITOR, HEADINGS & PROPERTIES — Swiss Typography & Grid Metadata
+   ========================================================================== */
+.inline-title {
+  letter-spacing: -0.025em;
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.35em;
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.HyperMD-header-1,
+.HyperMD-header-2 {
+  letter-spacing: -0.02em;
+}
+
+.markdown-rendered h5,
+.markdown-rendered h6,
+.HyperMD-header-5,
+.HyperMD-header-6 {
+  font-family: var(--font-monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.metadata-container {
+  background-color: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 8px 12px;
+}
+
+.metadata-properties-heading {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.metadata-property {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.metadata-property:last-child {
+  border-bottom: none;
+}
+
+.metadata-property-key {
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   CALLOUTS & CODEBLOCKS — Spec Cards
+   ========================================================================== */
+.callout {
+  background-color: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid rgb(var(--callout-color, 128, 128, 128));
+  border-radius: var(--callout-radius);
+  padding: 10px 14px;
+}
+
+.callout-title {
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  margin-bottom: 8px;
+}
+
+.markdown-rendered pre,
+.cm-s-obsidian .HyperMD-codeblock {
+  font-family: var(--font-monospace);
+}
+
+.markdown-rendered pre {
+  background-color: var(--code-background);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.markdown-rendered code {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: 1px 4px;
+  font-size: 0.88em;
+}
+
+.markdown-rendered pre code {
+  border: none;
+  padding: 0;
+}
+
+.markdown-rendered blockquote {
+  border-left: 2px solid var(--interactive-accent);
+  background-color: var(--background-primary-alt);
+  padding: 8px 14px;
+  margin-left: 0;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   TABLES & OBSIDIAN BASES — 1px Hairline Grid + Tabular Nums
+   ========================================================================== */
+.markdown-rendered table,
+.bases-view table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered th,
+.bases-view th {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--table-header-background);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  padding: 7px 10px;
+}
+
+.markdown-rendered td,
+.bases-view td {
+  border: 1px solid var(--background-modifier-border);
+  padding: 6px 10px;
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+  background-color: var(--table-row-alt-background);
+}
+
+/* ==========================================================================
+   BUTTONS, INPUTS, MODALS & SETTINGS — Flat 1px Controls
+   ========================================================================== */
+button:not(.clickable-icon),
+.mod-cta {
+  border-radius: var(--button-radius);
+  border: 1px solid var(--background-modifier-border-hover);
+  background-color: var(--interactive-normal);
+  color: var(--text-normal);
+  box-shadow: none !important;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+button:not(.clickable-icon):hover {
+  background-color: var(--interactive-hover);
+  border-color: var(--text-muted);
+}
+
+button.mod-cta {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+  font-weight: 600;
+}
+
+button.mod-cta:hover {
+  background-color: var(--text-accent-hover);
+  border-color: var(--text-accent-hover);
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+textarea,
+select {
+  border-radius: var(--input-radius);
+  border: 1px solid var(--background-modifier-border-hover);
+  background-color: var(--background-modifier-form-field);
+  box-shadow: none !important;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--interactive-accent);
+}
+
+.modal,
+.prompt,
+.menu {
+  border: 1px solid var(--background-modifier-border-hover);
+  border-radius: var(--radius-m);
+  box-shadow: none !important;
+  background-color: var(--background-primary);
+}
+
+.vertical-tab-header {
+  background-color: var(--background-secondary);
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.vertical-tab-nav-item {
+  border-radius: var(--radius-s);
+  font-size: 12.5px;
+  border-left: 2px solid transparent;
+}
+
+.vertical-tab-nav-item.is-active {
+  background-color: var(--accent-subtle);
+  color: var(--text-normal);
+  border-left: 2px solid var(--interactive-accent);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   STATUS BAR & MINIMAL SCROLLBARS
+   ========================================================================== */
+.status-bar {
+  background-color: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border-hover);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
